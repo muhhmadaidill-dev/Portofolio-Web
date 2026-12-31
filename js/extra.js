@@ -73,6 +73,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!/[?&]lang=en/.test(location.search)) return;
 
   var EN = {
+ "Profil GitHub": "GitHub profile",
+
  "Riwayat versi, cara memasang & tanya jawab": "Version history, install guide & FAQ",
  "Info TabungKu": "About TabungKu",
  "Kembali ke portofolio": "Back to portfolio",

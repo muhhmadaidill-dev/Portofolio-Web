@@ -49,7 +49,7 @@ window.PORTFOLIO_DATA = {
         "Kunci PIN dan biometrik",
         "Widget layar utama dan pengingat"
       ],
-      "repoUrl": "https://github.com/muhhmadaidill-dev/TabungKuAndroid",
+      "repoUrl": "https://github.com/muhhmadaidill-dev",
       "liveUrl": "https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk"
     },
     {
@@ -78,7 +78,7 @@ window.PORTFOLIO_DATA = {
         "Tangkapan layar aplikasi",
         "Video iklan"
       ],
-      "repoUrl": "https://github.com/muhhmadaidill-dev/TabungKu.Web",
+      "repoUrl": "https://github.com/muhhmadaidill-dev",
       "liveUrl": "https://muhhmadaidill-dev.github.io/TabungKu.Web/"
     }
   ],

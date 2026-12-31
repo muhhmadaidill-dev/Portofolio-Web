@@ -492,7 +492,7 @@
       linkItems.push('<a class="social-link" href="' + escapeHtml(project.liveUrl) + '" target="_blank" rel="noopener noreferrer">' + (project.category === 'android' ? 'Unduh APK' : 'Buka situs') + '</a>');
     }
     if (project.repoUrl && /^https?:\/\//i.test(project.repoUrl)) {
-      linkItems.push('<a class="social-link" href="' + escapeHtml(project.repoUrl) + '" target="_blank" rel="noopener noreferrer">Lihat repositori</a>');
+      linkItems.push('<a class="social-link" href="' + escapeHtml(project.repoUrl) + '" target="_blank" rel="noopener noreferrer">Profil GitHub</a>');
     }
     linksEl.innerHTML = linkItems.length
       ? linkItems.join(' / ')
