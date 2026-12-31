@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info TabungKu | Muhammad Aidil</title>
+  <meta name="description" content="Portofolio Muhammad Aidil: aplikasi Android TabungKu dan web.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F2EA'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23A63419'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <script src="js/extra.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-keep-lang>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Muhammad Aidil</span>
+      </a>
+      <div class="header-actions">
+        <a class="menu-toggle lang-toggle" id="lang-toggle" href="?lang=en" aria-label="Switch to English">EN</a>
+        <button type="button" class="menu-toggle" id="sub-theme">Tema</button>
+      </div>
+    </div>
+  </header>
+  <main id="konten-utama">
+    <section class="section">
+      <div class="container subpage">
+        <p class="index-label">TabungKu</p>
+        <h1 class="section-title">Info TabungKu</h1>
+        <p class="more"><a class="btn btn-primary" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh TabungKu</a> <a class="btn btn-secondary" href="index.html#tabungku" data-keep-lang>Kembali ke portofolio</a></p>
+        <nav class="jump" aria-label="Isi halaman"><a href="#pasang">Cara memasang</a><a href="#tanya">Tanya jawab</a><a href="#versi">Riwayat versi</a></nav>
+        <div class="help" id="pasang">
+          <h3 class="history-title">Cara memasang</h3>
+          <ol class="steps">
+          <li>Tekan tombol Unduh TabungKu dan tunggu sampai selesai. Butuh Android 7.0 atau lebih baru.</li>
+          <li>Buka file TabungKu.apk. Kalau Android memperingatkan, izinkan &quot;Instal aplikasi tidak dikenal&quot; untuk browser Anda.</li>
+          <li>Tekan Instal, lalu buka TabungKu. Setelah itu izin tadi boleh dimatikan lagi.</li>
+          </ol>
+        </div>
+        <div class="help" id="tanya">
+          <h3 class="history-title">Tanya jawab</h3>
+        <details class="faq"><summary>Apakah perlu internet?</summary><p>Tidak untuk mencatat. Aplikasi tidak meminta izin internet. Fitur scan struk memakai Google Play services, yang perlu internet saat pertama kali mengunduh modulnya.</p></details>
+        <details class="faq"><summary>Datanya disimpan di mana?</summary><p>Di HP Anda sendiri. Pembuat aplikasi tidak menerima atau melihatnya.</p></details>
+        <details class="faq"><summary>Bagaimana cara mencadangkan?</summary><p>Pakai fitur cadangan atau ekspor di aplikasi, lalu simpan filenya di tempat aman. Menghapus aplikasi akan menghapus data di dalamnya.</p></details>
+        <details class="faq"><summary>Apakah ada iklan atau perlu akun?</summary><p>Tidak ada iklan dan tidak perlu akun.</p></details>
+          <p class="help-links"><a href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/blob/main/PRIVACY.md">Kebijakan Privasi TabungKu</a></p>
+        </div>
+        <h3 class="history-title" id="versi">Riwayat versi</h3>
+        <ol class="history">
+          <li><p><strong>v4.5</strong> <span>30 Des 2026</span></p><p>Perbaikan rilis APK, cadangan data, impor CSV, dan PIN.</p></li>
+          <li><p><strong>v4.2</strong> <span>27 Des 2026</span></p><p>Alat keuangan dipindah ke tab yang sesuai, dan Setelan menjadi Profil.</p></li>
+          <li><p><strong>v4.1</strong> <span>26 Des 2026</span></p><p>Catatan keuangan, scan struk, anggaran, grafik, dan performa lebih lancar.</p></li>
+          <li><p><strong>v4.0</strong> <span>25 Des 2026</span></p><p>Multi-dompet, penyimpanan SQLite, alokasi otomatis, dan tantangan nabung.</p></li>
+        </ol>
+        
+      </div>
+    </section>
+  </main>
+</body>
+</html>

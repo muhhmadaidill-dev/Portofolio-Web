@@ -11,8 +11,10 @@ document.addEventListener('DOMContentLoaded', function () {
       box.showModal();
     });
   });
+  if (box) {
   document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  }
 
   // Jumlah unduhan APK dari GitHub; baris tetap tersembunyi kalau gagal dimuat.
   var line = document.getElementById('downloads');
@@ -34,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var share = document.getElementById('share-btn');
   var status = document.getElementById('share-status');
-  share.addEventListener('click', function () {
+  if (share) share.addEventListener('click', function () {
     var url = 'https://muhhmadaidill-dev.github.io/Portofolio-Web/';
     if (navigator.share) {
       navigator.share({ title: document.title, url: url }).catch(function () {});
@@ -45,9 +47,22 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  var themeBtn = document.getElementById('sub-theme');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('portfolio-theme', next); } catch (err) {}
+  });
+
   if (!/[?&]lang=en/.test(location.search)) return;
 
   var EN = {
+ "Riwayat versi, cara memasang & tanya jawab": "Version history, install guide & FAQ",
+ "Info TabungKu": "About TabungKu",
+ "Kembali ke portofolio": "Back to portfolio",
+ "Isi halaman": "On this page",
+ "Tema": "Theme",
+
  "Cara memasang": "How to install",
  "Tanya jawab": "Questions and answers",
  "Kebijakan Privasi TabungKu": "TabungKu Privacy Policy (Indonesian)",
@@ -213,7 +228,13 @@ document.addEventListener('DOMContentLoaded', function () {
     node.childNodes.forEach(walk);
   }
   document.documentElement.lang = 'en';
-  document.title = 'Muhammad Aidil | Android & Web Developer Portfolio';
+  document.title = document.getElementById('sub-theme')
+    ? 'About TabungKu | Muhammad Aidil'
+    : 'Muhammad Aidil | Android & Web Developer Portfolio';
+  document.querySelectorAll('a[href="tabungku.html"], a[data-keep-lang]').forEach(function (a) {
+    var parts = a.getAttribute('href').split('#');
+    a.setAttribute('href', parts[0] + '?lang=en' + (parts[1] ? '#' + parts[1] : ''));
+  });
   walk(document.body);
   new MutationObserver(function (list) {
     list.forEach(function (m) {
