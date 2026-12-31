@@ -33,10 +33,10 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=3">
-  <script src="js/projects-data.js?v=3" defer></script>
-  <script src="js/main.js?v=3" defer></script>
-  <script src="js/extra.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=4">
+  <script src="js/projects-data.js?v=4" defer></script>
+  <script src="js/main.js?v=4" defer></script>
+  <script src="js/extra.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
@@ -239,23 +239,40 @@
           <h2 class="section-title" id="galeri-title">Lihat TabungKu</h2>
           <p class="section-note">Tonton video singkatnya, atau ketuk gambar untuk memperbesar.</p>
         </div>
-        <video class="promo" controls playsinline preload="none" poster="assets/poster.jpg" width="1280" height="720">
+        <video class="promo reveal" controls playsinline preload="none" poster="assets/poster.jpg" width="1280" height="720">
           <source src="assets/iklan.mp4" type="video/mp4">
         </video>
-        <ul class="shots">
+        <ul class="shots reveal">
           <li><a class="shot" href="assets/beranda.jpg" data-caption="Beranda"><img src="assets/beranda.jpg" alt="Layar Beranda TabungKu" width="540" height="1156" loading="lazy"><span>Beranda</span></a></li>
           <li><a class="shot" href="assets/target.jpg" data-caption="Target"><img src="assets/target.jpg" alt="Layar Target TabungKu" width="540" height="1156" loading="lazy"><span>Target</span></a></li>
           <li><a class="shot" href="assets/riwayat.jpg" data-caption="Riwayat"><img src="assets/riwayat.jpg" alt="Layar Riwayat TabungKu" width="540" height="1156" loading="lazy"><span>Riwayat</span></a></li>
           <li><a class="shot" href="assets/setelan.jpg" data-caption="Profil"><img src="assets/setelan.jpg" alt="Layar Profil TabungKu" width="540" height="1156" loading="lazy"><span>Profil</span></a></li>
         </ul>
         <p class="downloads" id="downloads" hidden></p>
-        <h3 class="history-title">Riwayat versi</h3>
-        <ol class="history">
+        <h3 class="history-title reveal">Riwayat versi</h3>
+        <ol class="history reveal">
           <li><p><strong>v4.5</strong> <span>30 Des 2026</span></p><p>Perbaikan rilis APK, cadangan data, impor CSV, dan PIN.</p></li>
           <li><p><strong>v4.2</strong> <span>27 Des 2026</span></p><p>Alat keuangan dipindah ke tab yang sesuai, dan Setelan menjadi Profil.</p></li>
           <li><p><strong>v4.1</strong> <span>26 Des 2026</span></p><p>Catatan keuangan, scan struk, anggaran, grafik, dan performa lebih lancar.</p></li>
           <li><p><strong>v4.0</strong> <span>25 Des 2026</span></p><p>Multi-dompet, penyimpanan SQLite, alokasi otomatis, dan tantangan nabung.</p></li>
         </ol>
+        <div class="help reveal" id="pasang">
+          <h3 class="history-title">Cara memasang</h3>
+          <ol class="steps">
+          <li>Tekan tombol Unduh TabungKu dan tunggu sampai selesai. Butuh Android 7.0 atau lebih baru.</li>
+          <li>Buka file TabungKu.apk. Kalau Android memperingatkan, izinkan &quot;Instal aplikasi tidak dikenal&quot; untuk browser Anda.</li>
+          <li>Tekan Instal, lalu buka TabungKu. Setelah itu izin tadi boleh dimatikan lagi.</li>
+          </ol>
+          <p class="help-links"><a class="btn btn-primary" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh TabungKu</a></p>
+        </div>
+        <div class="help reveal" id="tanya">
+          <h3 class="history-title">Tanya jawab</h3>
+        <details class="faq"><summary>Apakah perlu internet?</summary><p>Tidak untuk mencatat. Aplikasi tidak meminta izin internet. Fitur scan struk memakai Google Play services, yang perlu internet saat pertama kali mengunduh modulnya.</p></details>
+        <details class="faq"><summary>Datanya disimpan di mana?</summary><p>Di HP Anda sendiri. Pembuat aplikasi tidak menerima atau melihatnya.</p></details>
+        <details class="faq"><summary>Bagaimana cara mencadangkan?</summary><p>Pakai fitur cadangan atau ekspor di aplikasi, lalu simpan filenya di tempat aman. Menghapus aplikasi akan menghapus data di dalamnya.</p></details>
+        <details class="faq"><summary>Apakah ada iklan atau perlu akun?</summary><p>Tidak ada iklan dan tidak perlu akun.</p></details>
+          <p class="help-links"><a href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/blob/main/PRIVACY.md">Kebijakan Privasi TabungKu</a></p>
+        </div>
       </div>
     </section>
     <dialog class="lightbox" id="lightbox" aria-label="Gambar diperbesar">
@@ -273,7 +290,7 @@
           <p class="approach-meta">Pilih salah satu baris untuk melihat rinciannya.</p>
         </div>
 
-        <div class="accordion-list" id="capabilities-list">
+        <div class="accordion-list reveal" id="capabilities-list">
           <!-- Populated cleanly by main.js from projects-data.js -->
         </div>
       </div>
@@ -292,7 +309,7 @@
           </p>
         </div>
 
-        <div class="ledger-wrap" role="region" aria-label="Daftar pendidikan">
+        <div class="ledger-wrap reveal" role="region" aria-label="Daftar pendidikan">
           <ol class="ledger-list" id="experience-list">
             <!-- Populated cleanly by main.js -->
           </ol>
@@ -314,7 +331,11 @@
             </ul>
           </div>
         </div>
-        <figure class="qr">
+        <div class="share reveal">
+          <button type="button" class="btn btn-secondary" id="share-btn">Bagikan portofolio</button>
+          <p id="share-status" role="status"></p>
+        </div>
+        <figure class="qr reveal">
           <img src="assets/qr.svg" alt="QR code menuju portofolio ini" width="410" height="410" loading="lazy">
           <figcaption>Pindai untuk membuka portofolio ini.</figcaption>
         </figure>

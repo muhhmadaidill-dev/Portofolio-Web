@@ -1578,3 +1578,13 @@ a {
 .qr { margin: 2rem 0 0; justify-self: center; text-align: center; }
 .qr img { width: 11rem; height: auto; margin: 0 auto 0.5rem; }
 .qr figcaption { font-size: 0.875rem; }
+
+/* Panduan, tanya jawab, bagikan */
+.help, .share { max-width: 48rem; margin: 0 auto; }
+.steps { padding-left: 1.25rem; list-style: decimal; }
+.steps li { margin-bottom: 0.6rem; }
+.faq { border-top: 1px solid var(--border-hairline); padding: 0.85rem 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin-top: 0.5rem; }
+.help-links { margin-top: 1rem; }
+.share { margin-top: 1.5rem; justify-self: center; text-align: center; }

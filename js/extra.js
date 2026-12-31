@@ -32,9 +32,39 @@ document.addEventListener('DOMContentLoaded', function () {
       .catch(function () {});
   }
 
+  var share = document.getElementById('share-btn');
+  var status = document.getElementById('share-status');
+  share.addEventListener('click', function () {
+    var url = 'https://muhhmadaidill-dev.github.io/Portofolio-Web/';
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { status.textContent = 'Tautan disalin.'; }, function () { status.textContent = url; });
+    } else {
+      status.textContent = url;
+    }
+  });
+
   if (!/[?&]lang=en/.test(location.search)) return;
 
   var EN = {
+ "Cara memasang": "How to install",
+ "Tanya jawab": "Questions and answers",
+ "Kebijakan Privasi TabungKu": "TabungKu Privacy Policy (Indonesian)",
+ "Bagikan portofolio": "Share this portfolio",
+ "Tautan disalin.": "Link copied.",
+ "Tekan tombol Unduh TabungKu dan tunggu sampai selesai. Butuh Android 7.0 atau lebih baru.": "Tap Download TabungKu and wait for it to finish. Android 7.0 or newer is required.",
+ "Buka file TabungKu.apk. Kalau Android memperingatkan, izinkan \"Instal aplikasi tidak dikenal\" untuk browser Anda.": "Open TabungKu.apk. If Android warns you, allow \"Install unknown apps\" for your browser.",
+ "Tekan Instal, lalu buka TabungKu. Setelah itu izin tadi boleh dimatikan lagi.": "Tap Install, then open TabungKu. You can turn that permission off again afterwards.",
+ "Apakah perlu internet?": "Do I need internet?",
+ "Tidak untuk mencatat. Aplikasi tidak meminta izin internet. Fitur scan struk memakai Google Play services, yang perlu internet saat pertama kali mengunduh modulnya.": "Not for recording. The app does not request internet permission. Receipt scanning uses Google Play services, which needs internet the first time to download its module.",
+ "Datanya disimpan di mana?": "Where is my data stored?",
+ "Di HP Anda sendiri. Pembuat aplikasi tidak menerima atau melihatnya.": "On your own phone. The developer never receives or sees it.",
+ "Bagaimana cara mencadangkan?": "How do I back up?",
+ "Pakai fitur cadangan atau ekspor di aplikasi, lalu simpan filenya di tempat aman. Menghapus aplikasi akan menghapus data di dalamnya.": "Use the backup or export feature in the app and keep the file somewhere safe. Uninstalling the app deletes its data.",
+ "Apakah ada iklan atau perlu akun?": "Are there ads or accounts?",
+ "Tidak ada iklan dan tidak perlu akun.": "No ads and no account needed.",
+
  "Ingin belajar keamanan siber": "Want to learn cyber security",
  "Ingin dipelajari": "Want to learn",
  "Hal yang ingin saya pelajari berikutnya.": "What I want to learn next.",
