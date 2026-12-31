@@ -123,9 +123,9 @@ window.PORTFOLIO_DATA = {
   "experience": [
     {
       "period": "SMA",
-      "role": "Sekolah menengah atas",
-      "organization": "SMA Negeri 2 Meulaboh",
-      "description": "Meulaboh, Aceh Barat."
+      "role": "SMA NEGERI 2 MEULABOH",
+      "organization": "MEULABOH, ACEH BARAT",
+      "description": ""
     }
   ]
 };
