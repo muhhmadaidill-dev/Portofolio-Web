@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Aidil | Portofolio Pengembang Android &amp; Web</title>
+  <meta name="description" content="Portofolio Muhammad Aidil: aplikasi Android TabungKu dan web.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muhammad Aidil | Portofolio Pengembang Android &amp; Web">
+  <meta property="og:description" content="Aplikasi Android TabungKu dan web buatan Muhammad Aidil.">
+  <meta property="og:url" content="https://muhhmadaidill-dev.github.io/Portofolio-Web/">
+  <meta property="og:image" content="https://muhhmadaidill-dev.github.io/Portofolio-Web/assets/pratinjau.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F2EA'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23A63419'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/projects-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/extra.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header" id="atas">
+    <div class="container header-inner">
+      <a class="brand" href="#atas" id="brand-link" aria-label="Beranda portofolio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name" data-bind="profile.wordmark">Muhammad Aidil</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a class="nav-link" href="#karya">Karya</a>
+        <a class="nav-link" href="#tabungku">TabungKu</a>
+        <a class="nav-link" href="#pendekatan">Keahlian</a>
+        <a class="nav-link" href="#pengalaman">Pendidikan</a>
+        <a class="nav-link" href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="menu-toggle lang-toggle" id="lang-toggle" href="?lang=en" aria-label="Switch to English">EN</a>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-pressed="false"
+          aria-label="Aktifkan mode gelap"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+          <span class="theme-toggle-label" id="theme-toggle-label">Gelap</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="menu-toggle-text">Menu</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-nav" hidden>
+      <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu navigasi mobile">
+        <div class="mobile-drawer-head">
+          <span class="brand-name" data-bind="profile.wordmark">Muhammad Aidil</span>
+          <button type="button" class="drawer-close" id="menu-close" aria-label="Tutup menu navigasi">
+            <span>Tutup</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="Tautan navigasi mobile">
+          <a class="mobile-nav-link" href="#karya">Karya</a>
+          <a class="mobile-nav-link" href="#tabungku">TabungKu</a>
+        <a class="mobile-nav-link" href="#pendekatan">Keahlian</a>
+          <a class="mobile-nav-link" href="#pengalaman">Pendidikan</a>
+          <a class="mobile-nav-link" href="#kontak">Kontak</a>
+        </nav>
+        <p class="mobile-drawer-note">
+          Terbuka untuk diskusi proyek dan peluang kerja.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- Hero: asymmetric 7/5 editorial split -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-meta">
+            <span data-bind="profile.role">Pengembang Android &amp; Web</span>
+            <span aria-hidden="true">/</span>
+            <span data-bind="profile.location">Aceh Barat, Indonesia</span>
+          </p>
+          <h1 class="hero-title" id="hero-title">Membuat aplikasi Android dan web yang berguna sehari-hari.</h1>
+          <p class="hero-lead" data-bind="profile.summary">Saya Muhammad Aidil, membuat aplikasi Android dan halaman web. Proyek utama saya TabungKu, aplikasi pencatat tabungan yang bisa dipakai offline.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh TabungKu</a>
+              <a class="btn btn-secondary" href="#karya">Lihat karya pilihan</a>
+            <a class="btn btn-secondary" href="#kontak">Hubungi saya</a>
+          </div>
+          <dl class="hero-ledger" aria-label="Ringkasan profil">
+            <div>
+              <dt>Status</dt>
+              <dd data-bind="profile.availability">Sedang belajar keamanan siber</dd>
+            </div>
+            <div>
+              <dt>Fokus utama</dt>
+              <dd data-bind="profile.focus">Kotlin, Jetpack Compose, HTML &amp; CSS</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media reg-frame">
+          <img src="assets/foto.jpg" alt="Foto Muhammad Aidil" width="768" height="1152" decoding="async">
+          <figcaption class="hero-caption">
+            <span data-bind="profile.wordmark">Muhammad Aidil</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Selected Works: interactive filter + search + asymmetric composition -->
+    <section class="section section-works" id="karya" aria-labelledby="karya-title">
+      <div class="container">
+        <div class="section-head section-head-split reveal">
+          <div>
+            <p class="index-label">01 / Karya pilihan</p>
+            <h2 class="section-title" id="karya-title">Proyek saya</h2>
+          </div>
+          <p class="section-note">
+            Buka studi kasus untuk membaca catatan teknis dan cara kerja tiap proyek.
+          </p>
+        </div>
+
+        <noscript><p class="section-note">Aktifkan JavaScript untuk melihat daftar proyek, pendekatan, dan pengalaman.</p></noscript>
+        <div class="works-toolbar" role="region" aria-label="Filter dan pencarian proyek">
+          <div class="filter-group" id="project-filters" role="group" aria-label="Filter kategori proyek">
+            <button type="button" class="filter-btn is-active" data-filter="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-btn" data-filter="android" aria-pressed="false">Android</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+          </div>
+
+          <div class="search-wrap">
+            <label class="sr-only" for="project-search">Cari proyek berdasarkan judul, peran, atau teknologi</label>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Cari judul atau teknologi..."
+              autocomplete="off"
+            >
+            <button type="button" class="search-clear" id="search-clear" aria-label="Hapus kata kunci pencarian" hidden>
+              Hapus
+            </button>
+          </div>
+        </div>
+
+        <p class="works-status" id="works-count" aria-live="polite"></p>
+
+        <!-- Loading state (R-27) -->
+        <div class="ui-state ui-state-loading" id="works-loading" role="status" aria-live="polite" hidden>
+          <span class="state-marker" aria-hidden="true"></span>
+          <div>
+            <h3>Memuat daftar proyek</h3>
+            <p>Sedang menyiapkan entri studi kasus sesuai filter yang dipilih.</p>
+          </div>
+        </div>
+
+        <!-- Error state (R-27) -->
+        <div class="ui-state ui-state-error" id="works-error" role="alert" hidden>
+          <svg class="state-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 4L3 20h18L12 4Z"></path>
+            <path d="M12 10v4M12 17h.01"></path>
+          </svg>
+          <div>
+            <h3>Daftar proyek tidak dapat dimuat</h3>
+            <p id="works-error-message">Data portofolio tidak ditemukan atau formatnya tidak sesuai. Periksa berkas <code>js/projects-data.js</code> lalu coba muat ulang.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="works-retry">Coba muat ulang</button>
+          </div>
+        </div>
+
+        <!-- Empty state (R-27) -->
+        <div class="ui-state ui-state-empty" id="works-empty" role="status" aria-live="polite" hidden>
+          <div>
+            <h3>Tidak ada proyek yang cocok</h3>
+            <p id="works-empty-reason">Tidak ditemukan entri untuk kombinasi filter dan kata kunci saat ini.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="works-reset">Reset filter &amp; pencarian</button>
+          </div>
+        </div>
+
+        <!-- Rendered asymmetric project layouts -->
+        <div class="works-grid" id="works-container"></div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="tabungku" aria-labelledby="galeri-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="index-label">Sorotan</p>
+          <h2 class="section-title" id="galeri-title">Lihat TabungKu</h2>
+          <p class="section-note">Tonton video singkatnya, atau ketuk gambar untuk memperbesar.</p>
+        </div>
+        <video class="promo" controls playsinline preload="none" poster="assets/poster.jpg" width="1280" height="720">
+          <source src="assets/iklan.mp4" type="video/mp4">
+        </video>
+        <ul class="shots">
+          <li><a class="shot" href="assets/beranda.jpg" data-caption="Beranda"><img src="assets/beranda.jpg" alt="Layar Beranda TabungKu" width="540" height="1156" loading="lazy"><span>Beranda</span></a></li>
+          <li><a class="shot" href="assets/target.jpg" data-caption="Target"><img src="assets/target.jpg" alt="Layar Target TabungKu" width="540" height="1156" loading="lazy"><span>Target</span></a></li>
+          <li><a class="shot" href="assets/riwayat.jpg" data-caption="Riwayat"><img src="assets/riwayat.jpg" alt="Layar Riwayat TabungKu" width="540" height="1156" loading="lazy"><span>Riwayat</span></a></li>
+          <li><a class="shot" href="assets/setelan.jpg" data-caption="Profil"><img src="assets/setelan.jpg" alt="Layar Profil TabungKu" width="540" height="1156" loading="lazy"><span>Profil</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <dialog class="lightbox" id="lightbox" aria-label="Gambar diperbesar">
+      <button type="button" class="dialog-close" id="lightbox-close">Tutup</button>
+      <img id="lightbox-img" alt="">
+    </dialog>
+
+    <!-- Approach & Capabilities: ruled editorial accordion -->
+    <section class="section section-approach" id="pendekatan" aria-labelledby="pendekatan-title">
+      <div class="container approach-layout">
+        <div class="approach-intro reveal">
+          <p class="index-label">02 / Keahlian</p>
+          <h2 class="section-title" id="pendekatan-title">Yang saya kerjakan</h2>
+          <p class="approach-lead">Saya belajar sambil membuat proyek sungguhan, lalu memperbaikinya sedikit demi sedikit.</p>
+          <p class="approach-meta">Pilih salah satu baris untuk melihat rinciannya.</p>
+        </div>
+
+        <div class="accordion-list" id="capabilities-list">
+          <!-- Populated cleanly by main.js from projects-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education: tonal band with hairline editorial ledger -->
+    <section class="section section-band section-experience" id="pengalaman" aria-labelledby="pengalaman-title">
+      <div class="container">
+        <div class="section-head section-head-split reveal">
+          <div>
+            <p class="index-label">03 / Pendidikan</p>
+            <h2 class="section-title" id="pengalaman-title">Pendidikan</h2>
+          </div>
+          <p class="section-note">
+            Tempat saya bersekolah.
+          </p>
+        </div>
+
+        <div class="ledger-wrap" role="region" aria-label="Daftar pendidikan">
+          <ol class="ledger-list" id="experience-list">
+            <!-- Populated cleanly by main.js -->
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact: split closing band with working copy email & honest validated form -->
+    <section class="section section-contact" id="kontak" aria-labelledby="kontak-title">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="index-label">04 / Kontak</p>
+          <h2 class="section-title" id="kontak-title">Mari terhubung</h2>
+          <p class="contact-lead">Punya masukan untuk TabungKu atau ingin berdiskusi? Hubungi saya lewat LinkedIn atau GitHub.</p>
+          <div class="profile-links" aria-label="Profil eksternal">
+            <ul class="plain-links" id="social-links-list">
+              <li><span>GitHub</span><a class="social-link" href="https://github.com/muhhmadaidill-dev">Kunjungi GitHub</a></li>
+              <li><span>LinkedIn</span><a class="social-link" href="https://www.linkedin.com/in/muhammad-aidil-30b094454">Kunjungi LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-colophon">
+        &copy; <span id="current-year">2026</span> <span data-bind="profile.wordmark">Muhammad Aidil</span>.
+      </p>
+      <a class="footer-top" href="#atas">Kembali ke atas</a>
+    </div>
+  </footer>
+
+  <!-- Native accessible case study dialog -->
+  <dialog class="case-dialog" id="case-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="dialog-index" id="dialog-index"></p>
+          <h2 class="dialog-title" id="dialog-title"></h2>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Tutup studi kasus">
+          <span>Tutup</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <figure class="dialog-media reg-frame">
+          <img id="dialog-image" alt="" width="1200" height="750">
+        </figure>
+
+        <dl class="dialog-meta" id="dialog-meta"></dl>
+
+        <div class="dialog-section">
+          <h3>Konteks &amp; masalah</h3>
+          <p id="dialog-problem"></p>
+        </div>
+
+        <div class="dialog-section">
+          <h3>Pendekatan teknis</h3>
+          <p id="dialog-approach"></p>
+        </div>
+
+        <div class="dialog-section">
+          <h3>Cakupan &amp; status hasil</h3>
+          <ul class="dialog-list" id="dialog-deliverables"></ul>
+        </div>
+
+        <div class="dialog-section">
+          <h3>Tautan</h3>
+          <p class="dialog-link-note" id="dialog-links"></p>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="dialog-prev">Proyek sebelumnya</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="dialog-next">Proyek berikutnya</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
