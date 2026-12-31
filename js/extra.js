@@ -16,22 +16,38 @@ document.addEventListener('DOMContentLoaded', function () {
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
   }
 
-  // Jumlah unduhan APK dari GitHub; baris tetap tersembunyi kalau gagal dimuat.
+  // Jumlah unduhan APK dari GitHub, disimpan 1 jam di browser agar tidak diambil terus-menerus.
   var line = document.getElementById('downloads');
-  if (line && window.fetch) {
-    fetch('https://api.github.com/repos/muhhmadaidill-dev/TabungKuAndroid/releases?per_page=100')
-      .then(function (res) { return res.ok ? res.json() : []; })
-      .then(function (list) {
-        var total = 0;
-        list.forEach(function (rel) {
-          rel.assets.forEach(function (a) { if (/\.apk$/i.test(a.name)) total += a.download_count; });
+  var KEY = 'tabungku-unduhan';
+  function show(total) {
+    if (total > 0) {
+      line.textContent = 'TabungKu sudah diunduh ' + total + ' kali.';
+      line.hidden = false;
+    }
+  }
+  if (line) {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (err) {}
+    if (saved && typeof saved.total === 'number' && Date.now() - saved.time < 3600000) {
+      show(saved.total);
+    } else if (window.fetch) {
+      fetch('https://api.github.com/repos/muhhmadaidill-dev/TabungKuAndroid/releases?per_page=100')
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          return res.json();
+        })
+        .then(function (list) {
+          var total = 0;
+          list.forEach(function (rel) {
+            rel.assets.forEach(function (a) { if (/\.apk$/i.test(a.name)) total += a.download_count; });
+          });
+          try { localStorage.setItem(KEY, JSON.stringify({ total: total, time: Date.now() })); } catch (err) {}
+          show(total);
+        })
+        .catch(function () {
+          if (saved && typeof saved.total === 'number') show(saved.total);
         });
-        if (total > 0) {
-          line.textContent = 'TabungKu sudah diunduh ' + total + ' kali.';
-          line.hidden = false;
-        }
-      })
-      .catch(function () {});
+    }
   }
 
   var share = document.getElementById('share-btn');
