@@ -265,3 +265,30 @@ document.addEventListener('DOMContentLoaded', function () {
   toggle.setAttribute('href', '?');
   toggle.setAttribute('aria-label', 'Ganti ke Bahasa Indonesia');
 });
+
+/* Posisi tiap layar galeri terhadap tengah (-1 sampai 1), dipakai untuk animasi geser. */
+document.addEventListener('DOMContentLoaded', function () {
+  var strip = document.querySelector('.shots');
+  if (!strip) return;
+  var waiting = false;
+  function update() {
+    waiting = false;
+    var box = strip.getBoundingClientRect();
+    var mid = box.left + box.width / 2;
+    Array.prototype.forEach.call(strip.children, function (li) {
+      var r = li.getBoundingClientRect();
+      var d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mid) / r.width));
+      li.style.setProperty('--d', d.toFixed(3));
+      li.style.setProperty('--a', Math.abs(d).toFixed(3));
+    });
+  }
+  function queue() {
+    if (!waiting) {
+      waiting = true;
+      requestAnimationFrame(update);
+    }
+  }
+  strip.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+});

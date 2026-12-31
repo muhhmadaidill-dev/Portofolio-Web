@@ -1601,3 +1601,27 @@ a {
 .subpage .help + .help { margin-top: 2.5rem; }
 .subpage .more { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 @media (min-width: 900px) { #experience-list .ledger-row { grid-template-columns: 8rem max-content 1fr; } }
+
+/* Galeri modern: bingkai ponsel, bisa digeser di HP */
+.shots { max-width: 56rem; gap: 1.25rem; }
+.shot img {
+  padding: 5px; margin-bottom: 0.75rem;
+  background: #0d0c0b; border: 1px solid rgba(128, 118, 108, 0.45); border-radius: 26px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+  transition: transform 260ms var(--ease-editorial), box-shadow 260ms var(--ease-editorial);
+}
+.shot span { display: inline-block; padding: 0.15rem 0.9rem; border: 1px solid var(--border-hairline); border-radius: 999px; font-weight: 500; }
+@media (hover: hover) { .shot:hover img { transform: translateY(-8px); box-shadow: 0 26px 44px rgba(0, 0, 0, 0.3); } }
+@media (max-width: 639px) {
+  .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem 14% 2.5rem; margin: 0 calc(50% - 50vw); max-width: 100vw; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots li { flex: 0 0 100%; scroll-snap-align: center; }
+}
+.promo { border-radius: 18px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22); }
+
+/* Animasi geser galeri: gambar tengah membesar, yang di tepi miring dan memudar */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .shots li { perspective: 900px; }
+  .shot { transform: translateX(calc(var(--d, 0) * -14%)) rotateY(calc(var(--d, 0) * -28deg)) scale(calc(1 - var(--a, 0) * 0.16)); opacity: calc(1 - var(--a, 0) * 0.45); will-change: transform, opacity; }
+}
+@media (max-width: 639px) { .shots { padding-left: 19%; padding-right: 19%; gap: 0.75rem; } }
