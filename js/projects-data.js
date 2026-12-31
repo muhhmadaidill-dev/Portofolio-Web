@@ -5,7 +5,7 @@ window.PORTFOLIO_DATA = {
     "role": "Pengembang Android & Web",
     "location": "Aceh Barat, Indonesia",
     "summary": "Saya Muhammad Aidil, membuat aplikasi Android dan halaman web. Proyek utama saya TabungKu, aplikasi pencatat tabungan yang bisa dipakai offline.",
-    "availability": "Sedang belajar keamanan siber",
+    "availability": "Ingin belajar keamanan siber",
     "focus": "Kotlin, Jetpack Compose, HTML & CSS",
     "socials": [
       {
@@ -113,8 +113,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       "index": "04",
-      "title": "Sedang dipelajari",
-      "description": "Hal yang sedang saya dalami.",
+      "title": "Ingin dipelajari",
+      "description": "Hal yang ingin saya pelajari berikutnya.",
       "deliverables": [
         "Keamanan siber"
       ]

@@ -1568,3 +1568,13 @@ a {
 
 /* Pendidikan ditulis kapital */
 #experience-list { text-transform: uppercase; }
+
+/* Unduhan, riwayat versi, QR */
+.downloads { text-align: center; margin-top: 1.5rem; font-weight: 600; }
+.history-title { max-width: 48rem; margin: 2.5rem auto 0.75rem; }
+.history { list-style: none; max-width: 48rem; margin: 0 auto; padding: 0; }
+.history li { border-top: 1px solid var(--border-hairline); padding: 0.85rem 0; }
+.history span { margin-left: 0.5rem; font-size: 0.875rem; opacity: 0.75; }
+.qr { margin: 2rem 0 0; justify-self: center; text-align: center; }
+.qr img { width: 11rem; height: auto; margin: 0 auto 0.5rem; }
+.qr figcaption { font-size: 0.875rem; }

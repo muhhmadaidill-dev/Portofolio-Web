@@ -14,9 +14,42 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
 
+  // Jumlah unduhan APK dari GitHub; baris tetap tersembunyi kalau gagal dimuat.
+  var line = document.getElementById('downloads');
+  if (line && window.fetch) {
+    fetch('https://api.github.com/repos/muhhmadaidill-dev/TabungKuAndroid/releases?per_page=100')
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (list) {
+        var total = 0;
+        list.forEach(function (rel) {
+          rel.assets.forEach(function (a) { if (/\.apk$/i.test(a.name)) total += a.download_count; });
+        });
+        if (total > 0) {
+          line.textContent = 'TabungKu sudah diunduh ' + total + ' kali.';
+          line.hidden = false;
+        }
+      })
+      .catch(function () {});
+  }
+
   if (!/[?&]lang=en/.test(location.search)) return;
 
   var EN = {
+ "Ingin belajar keamanan siber": "Want to learn cyber security",
+ "Ingin dipelajari": "Want to learn",
+ "Hal yang ingin saya pelajari berikutnya.": "What I want to learn next.",
+ "Riwayat versi": "Version history",
+ "QR code menuju portofolio ini": "QR code to this portfolio",
+ "Pindai untuk membuka portofolio ini.": "Scan to open this portfolio.",
+ "30 Des 2026": "30 Dec 2026",
+ "Perbaikan rilis APK, cadangan data, impor CSV, dan PIN.": "Fixes for APK releases, backups, CSV imports and the PIN.",
+ "27 Des 2026": "27 Dec 2026",
+ "Alat keuangan dipindah ke tab yang sesuai, dan Setelan menjadi Profil.": "Finance tools moved into matching tabs, and Settings became Profile.",
+ "26 Des 2026": "26 Dec 2026",
+ "Catatan keuangan, scan struk, anggaran, grafik, dan performa lebih lancar.": "Finance records, receipt scanning, budgets, charts and smoother performance.",
+ "25 Des 2026": "25 Dec 2026",
+ "Multi-dompet, penyimpanan SQLite, alokasi otomatis, dan tantangan nabung.": "Multiple wallets, SQLite storage, auto allocation and savings challenges.",
+
  "Lewati ke konten utama": "Skip to main content",
  "Karya": "Work",
  "Keahlian": "Skills",
@@ -130,6 +163,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var m;
     if (!out && (m = k.match(/^Menampilkan (\d+) dari (\d+) proyek\.$/))) out = 'Showing ' + m[1] + ' of ' + m[2] + ' projects.';
     if (!out && (m = k.match(/^STUDI KASUS (\d+) \/ (.+)$/))) out = 'CASE STUDY ' + m[1] + ' / ' + m[2];
+    if (!out && (m = k.match(/^TabungKu sudah diunduh (.+) kali\.$/))) out = 'TabungKu has been downloaded ' + m[1] + ' times.';
     if (!out && (m = k.match(/^PROYEK (\d+)$/))) out = 'PROJECT ' + m[1];
     if (!out && (m = k.match(/^Tidak ditemukan proyek untuk (.+)\.$/))) out = 'No projects match your search.';
     return out ? s.match(/^\s*/)[0] + out + s.match(/\s*$/)[0] : s;
