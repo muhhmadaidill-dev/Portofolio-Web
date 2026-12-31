@@ -41,8 +41,8 @@ window.PORTFOLIO_DATA = {
         "SQLite",
         "ML Kit"
       ],
-      "problem": "Mencatat pemasukan, pengeluaran, dan target tabungan di satu tempat tanpa terhubung ke rekening bank.",
-      "approach": "Data disimpan lokal di SQLite. Total belanja dibaca dari foto struk dengan ML Kit, lalu diperiksa pengguna sebelum disimpan.",
+      "problem": "Saya ingin punya catatan tabungan yang sederhana: target terlihat jelas, bisa dipakai tanpa internet, dan tidak perlu menyambungkan rekening bank. Dari situ TabungKu dibuat.",
+      "approach": "Tantangannya, fitur terus bertambah sementara aplikasi harus tetap ringan dan rapi. Data disimpan lokal di SQLite, tata letaknya dirombak agar lebih modern, dan total struk dibaca dengan ML Kit lalu diperiksa dulu sebelum disimpan. Pelajarannya: fitur banyak tidak ada gunanya kalau sulit dipakai.",
       "deliverables": [
         "Multi-dompet dan multi-target tabungan",
         "Grafik, anggaran bulanan, ekspor CSV dan PDF",
