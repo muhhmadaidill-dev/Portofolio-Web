@@ -131,14 +131,6 @@ window.PORTFOLIO_DATA = {
         "Editor Acode",
         "Termux"
       ]
-    },
-    {
-      "index": "04",
-      "title": "Ingin dipelajari",
-      "description": "Hal yang ingin saya pelajari berikutnya.",
-      "deliverables": [
-        "Keamanan siber"
-      ]
     }
   ],
   "experience": [

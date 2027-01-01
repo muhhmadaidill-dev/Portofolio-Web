@@ -50,6 +50,25 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Versi dan ukuran APK dari rilis terbaru.
+  var info = document.getElementById('apk-info');
+  if (info && window.fetch) {
+    fetch('https://api.github.com/repos/muhhmadaidill-dev/TabungKuAndroid/releases/latest')
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      })
+      .then(function (rel) {
+        var apk = (rel.assets || []).filter(function (a) { return a.name === 'TabungKu.apk'; })[0];
+        if (!apk) return;
+        var mb = (apk.size / 1048576).toFixed(1);
+        if (!/[?&]lang=en/.test(location.search)) mb = mb.replace('.', ',');
+        info.textContent = 'APK ' + rel.tag_name + ' \u00b7 ' + mb + ' MB';
+        info.hidden = false;
+      })
+      .catch(function () {});
+  }
+
   var share = document.getElementById('share-btn');
   var status = document.getElementById('share-status');
   if (share) share.addEventListener('click', function () {
@@ -73,6 +92,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!/[?&]lang=en/.test(location.search)) return;
 
   var EN = {
+ "Tentang": "About",
+ "04 / Kontak": "04 / Contact",
  "Lihat karya": "See my work",
  "Terbuka untuk proyek": "Open to projects",
  "Proses": "Process",

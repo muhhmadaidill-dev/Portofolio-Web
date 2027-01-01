@@ -1682,3 +1682,6 @@ a {
 .hero-status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2e8b57; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .hero-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.7rem; border: 1px solid var(--ink-secondary); border-radius: 4px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-primary); text-decoration: none; }
+.works-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.apk-info { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: var(--ink-secondary); margin: 0.75rem 0 0; }
+.edu-title { margin: 2rem 0 0.75rem; font-size: 1.25rem; }

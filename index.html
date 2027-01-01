@@ -34,10 +34,10 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=15">
-  <script src="js/projects-data.js?v=15" defer></script>
-  <script src="js/main.js?v=15" defer></script>
-  <script src="js/extra.js?v=15" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <script src="js/projects-data.js?v=16" defer></script>
+  <script src="js/main.js?v=16" defer></script>
+  <script src="js/extra.js?v=16" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
@@ -53,7 +53,7 @@
         <a class="nav-link" href="#karya">Karya</a>
         <a class="nav-link" href="#tabungku">TabungKu</a>
         <a class="nav-link" href="#pendekatan">Keahlian</a>
-        <a class="nav-link" href="#pengalaman">Pendidikan</a>
+        <a class="nav-link" href="#tentang">Tentang</a>
         <a class="nav-link" href="#kontak">Kontak</a>
       </nav>
 
@@ -106,6 +106,7 @@
             <a class="btn btn-primary" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh TabungKu</a>
               <a class="btn btn-secondary" href="#karya">Lihat karya</a>
           </div>
+          <p class="apk-info" id="apk-info" hidden></p>
           <dl class="hero-ledger" aria-label="Ringkasan profil">
             <div>
               <dt>Fokus utama</dt>
@@ -214,6 +215,8 @@
           <h2 class="section-title" id="tentang-title">Tentang saya</h2>
         </div>
         <p class="about reveal">Saya Muhammad Aidil dari Aceh Barat. Saya ngoding lewat HP Android, memakai editor Acode dan Termux. TabungKu berawal dari keinginan punya catatan tabungan yang sederhana dan bisa dipakai tanpa internet. Berikutnya, saya ingin belajar keamanan siber.</p>
+        <h3 class="edu-title">Pendidikan</h3>
+        <ol class="ledger-list reveal" id="experience-list"></ol>
       </div>
     </section>
 
@@ -233,32 +236,11 @@
       </div>
     </section>
 
-    <!-- Experience & Education: tonal band with hairline editorial ledger -->
-    <section class="section section-band section-experience" id="pengalaman" aria-labelledby="pengalaman-title">
-      <div class="container">
-        <div class="section-head section-head-split reveal">
-          <div>
-            <p class="index-label">04 / Pendidikan</p>
-            <h2 class="section-title" id="pengalaman-title">Pendidikan</h2>
-          </div>
-          <p class="section-note">
-            Tempat saya bersekolah.
-          </p>
-        </div>
-
-        <div class="ledger-wrap reveal" role="region" aria-label="Daftar pendidikan">
-          <ol class="ledger-list" id="experience-list">
-            <!-- Populated cleanly by main.js -->
-          </ol>
-        </div>
-      </div>
-    </section>
-
     <!-- Contact: split closing band with working copy email & honest validated form -->
     <section class="section section-contact" id="kontak" aria-labelledby="kontak-title">
       <div class="container contact-grid">
         <div class="contact-copy reveal">
-          <p class="index-label">05 / Kontak</p>
+          <p class="index-label">04 / Kontak</p>
           <h2 class="section-title" id="kontak-title">Mari terhubung</h2>
           <p class="contact-lead">Punya masukan untuk TabungKu atau ingin berdiskusi? Hubungi saya lewat LinkedIn atau GitHub.</p>
           <div class="profile-links" aria-label="Profil eksternal">
