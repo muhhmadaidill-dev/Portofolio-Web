@@ -292,3 +292,33 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize', queue);
   update();
 });
+
+// Penanda bar bawah meluncur mengikuti bagian yang terlihat
+(function () {
+  var bar = document.querySelector('.tabbar');
+  if (!bar) return;
+  var links = Array.prototype.slice.call(bar.querySelectorAll('a'));
+  var pill = document.createElement('span');
+  pill.className = 'tab-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  bar.appendChild(pill);
+  var waiting = false;
+  function update() {
+    waiting = false;
+    var current = -1;
+    links.forEach(function (a, i) {
+      var s = document.querySelector(a.getAttribute('href'));
+      if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
+    pill.style.opacity = current < 0 ? '0' : '1';
+    if (current >= 0) pill.style.transform = 'translateX(' + current * 100 + '%)';
+    links.forEach(function (a, i) {
+      if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  function queue() { if (!waiting) { waiting = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();

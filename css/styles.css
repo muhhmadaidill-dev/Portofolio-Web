@@ -1625,3 +1625,35 @@ a {
   .shot { transform: translateX(calc(var(--d, 0) * -14%)) rotateY(calc(var(--d, 0) * -28deg)) scale(calc(1 - var(--a, 0) * 0.16)); opacity: calc(1 - var(--a, 0) * 0.45); will-change: transform, opacity; }
 }
 @media (max-width: 639px) { .shots { padding-left: 19%; padding-right: 19%; gap: 0.75rem; } }
+
+/* Bar bawah melayang */
+.tabbar { display: none; }
+@media (max-width: 959px) {
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 40; left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); padding: 0.35rem; border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border-hairline); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  .tabbar a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-primary); text-decoration: none; }
+  .tabbar a:active, .tabbar a:focus-visible { background: var(--accent); color: var(--accent-ink); }
+  body:has(.tabbar) .site-footer { padding-bottom: 5.5rem; }
+}
+/* Liquid glass */
+.tabbar { isolation: isolate; }
+.tabbar a { position: relative; z-index: 1; -webkit-tap-highlight-color: transparent; transition: color 300ms ease, transform 200ms ease; }
+.tabbar a:active, .tabbar a:focus-visible { background: none; color: var(--ink-primary); transform: scale(0.92); }
+.tabbar a:focus-visible { outline: 2px solid var(--accent); }
+@media (max-width: 959px) {
+  .tabbar {
+    background: color-mix(in srgb, var(--bg-surface) 38%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(190%);
+    backdrop-filter: blur(14px) saturate(190%);
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), inset 0 -8px 16px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.35);
+  }
+  [data-theme="light"] .tabbar { border-color: rgba(255,255,255,0.8); box-shadow: inset 0 1px 1px #fff, 0 12px 32px rgba(0,0,0,0.16); }
+}
+.tabbar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(160deg, rgba(255,255,255,0.18), transparent 40%, transparent 70%, rgba(255,255,255,0.08)); }
+.tab-pill { position: absolute; top: 0.35rem; bottom: 0.35rem; left: 0.35rem; width: calc((100% - 0.7rem) / 4); border-radius: 999px; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08)); box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 2px 8px rgba(0,0,0,0.2);
+  transition: transform 480ms cubic-bezier(0.34, 1.4, 0.5, 1), opacity 250ms ease; }
+[data-theme="light"] .tab-pill { background: rgba(30,20,10,0.08); }
+@media (prefers-reduced-motion: no-preference) { html:has(.tabbar) { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .tab-pill, .tabbar a { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .tabbar { background: var(--bg-surface) !important; } }
