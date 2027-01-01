@@ -5,7 +5,7 @@ window.PORTFOLIO_DATA = {
     "role": "Pengembang Android & Web",
     "location": "Aceh Barat, Indonesia",
     "summary": "Saya Muhammad Aidil, membuat aplikasi Android dan halaman web. Proyek utama saya TabungKu, aplikasi pencatat tabungan yang bisa dipakai offline.",
-    "availability": "Ingin belajar keamanan siber",
+    "availability": "Terbuka untuk proyek",
     "focus": "Kotlin, Jetpack Compose, HTML & CSS",
     "socials": [
       {
@@ -49,7 +49,7 @@ window.PORTFOLIO_DATA = {
         "Kunci PIN dan biometrik",
         "Widget layar utama dan pengingat"
       ],
-      "repoUrl": "https://github.com/muhhmadaidill-dev",
+      "repoUrl": "https://github.com/muhhmadaidill-dev/TabungKuAndroid",
       "liveUrl": "https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk"
     },
     {
@@ -78,8 +78,29 @@ window.PORTFOLIO_DATA = {
         "Tangkapan layar aplikasi",
         "Video iklan"
       ],
-      "repoUrl": "https://github.com/muhhmadaidill-dev",
+      "repoUrl": "https://github.com/muhhmadaidill-dev/TabungKu.Web",
       "liveUrl": "https://muhhmadaidill-dev.github.io/TabungKu.Web/"
+    },
+    {
+      "id": "proyek-3",
+      "index": "03",
+      "title": "Portofolio ini",
+      "category": "web",
+      "categoryLabel": "Web",
+      "year": "2026",
+      "role": "Pembuat situs",
+      "client": "Proyek pribadi",
+      "image": "assets/portofolio.jpg",
+      "imageWidth": 1200,
+      "imageHeight": 750,
+      "imageAlt": "Tampilan halaman portofolio.",
+      "summary": "Situs portofolio dua bahasa dengan mode gelap, dibuat tanpa framework.",
+      "stack": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+      "problem": "Saya perlu satu tempat untuk menunjukkan proyek saya, yang nyaman dibuka di HP.",
+      "approach": "Halaman statis yang dirancang untuk layar HP dulu, lalu diterbitkan lewat GitHub Pages.",
+      "deliverables": ["Bahasa Indonesia dan Inggris", "Mode terang dan gelap", "Galeri gambar yang bisa digeser"],
+      "repoUrl": "https://github.com/muhhmadaidill-dev/Portofolio-Web",
+      "liveUrl": "https://muhhmadaidill-dev.github.io/Portofolio-Web/"
     }
   ],
   "capabilities": [

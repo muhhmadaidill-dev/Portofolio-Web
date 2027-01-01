@@ -34,10 +34,10 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=12">
-  <script src="js/projects-data.js?v=12" defer></script>
-  <script src="js/main.js?v=12" defer></script>
-  <script src="js/extra.js?v=12" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=15">
+  <script src="js/projects-data.js?v=15" defer></script>
+  <script src="js/main.js?v=15" defer></script>
+  <script src="js/extra.js?v=15" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
@@ -75,44 +75,6 @@
           </svg>
           <span class="theme-toggle-label" id="theme-toggle-label">Gelap</span>
         </button>
-
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Buka menu navigasi"
-        >
-          <span class="menu-toggle-text">Menu</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-drawer" id="mobile-nav" hidden>
-      <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu navigasi mobile">
-        <div class="mobile-drawer-head">
-          <span class="brand-name" data-bind="profile.wordmark">Muhammad Aidil</span>
-          <button type="button" class="drawer-close" id="menu-close" aria-label="Tutup menu navigasi">
-            <span>Tutup</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18"></path>
-            </svg>
-          </button>
-        </div>
-        <nav class="mobile-nav-links" aria-label="Tautan navigasi mobile">
-          <a class="mobile-nav-link" href="#karya">Karya</a>
-          <a class="mobile-nav-link" href="#tabungku">TabungKu</a>
-        <a class="mobile-nav-link" href="#pendekatan">Keahlian</a>
-          <a class="mobile-nav-link" href="#pengalaman">Pendidikan</a>
-          <a class="mobile-nav-link" href="#kontak">Kontak</a>
-        </nav>
-        <p class="mobile-drawer-note">
-          Terbuka untuk diskusi proyek dan peluang kerja.
-        </p>
       </div>
     </div>
   </header>
@@ -129,36 +91,28 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-meta">
-            <span data-bind="profile.role">Pengembang Android &amp; Web</span>
-            <span aria-hidden="true">/</span>
-            <span data-bind="profile.location">Aceh Barat, Indonesia</span>
-          </p>
+          <div class="hero-id">
+            <img class="hero-avatar" src="assets/foto.jpg" alt="Foto Muhammad Aidil" width="768" height="1152" decoding="async">
+            <div class="hero-side">
+              <p class="hero-name">Muhammad Aidil</p>
+              <p class="hero-meta"><span data-bind="profile.role">Pengembang Android &amp; Web</span><span data-bind="profile.location">Aceh Barat, Indonesia</span></p>
+              <p class="hero-status"><span data-bind="profile.availability">Terbuka untuk proyek</span></p>
+              <p class="hero-links"><a href="https://github.com/muhhmadaidill-dev">GitHub</a><a href="https://www.linkedin.com/in/muhammad-aidil-30b094454">LinkedIn</a></p>
+            </div>
+          </div>
           <h1 class="hero-title" id="hero-title">Membuat aplikasi Android dan web yang berguna sehari-hari.</h1>
           <p class="hero-lead" data-bind="profile.summary">Saya Muhammad Aidil, membuat aplikasi Android dan halaman web. Proyek utama saya TabungKu, aplikasi pencatat tabungan yang bisa dipakai offline.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/muhhmadaidill-dev/TabungKuAndroid/releases/latest/download/TabungKu.apk">Unduh TabungKu</a>
-              <a class="btn btn-secondary" href="#karya">Lihat karya pilihan</a>
-            <a class="btn btn-secondary" href="#kontak">Hubungi saya</a>
+              <a class="btn btn-secondary" href="#karya">Lihat karya</a>
           </div>
           <dl class="hero-ledger" aria-label="Ringkasan profil">
-            <div>
-              <dt>Status</dt>
-              <dd data-bind="profile.availability">Ingin belajar keamanan siber</dd>
-            </div>
             <div>
               <dt>Fokus utama</dt>
               <dd data-bind="profile.focus">Kotlin, Jetpack Compose, HTML &amp; CSS</dd>
             </div>
           </dl>
         </div>
-
-        <figure class="hero-media reg-frame">
-          <img src="assets/foto.jpg" alt="Foto Muhammad Aidil" width="768" height="1152" decoding="async">
-          <figcaption class="hero-caption">
-            <span data-bind="profile.wordmark">Muhammad Aidil</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -176,32 +130,6 @@
         </div>
 
         <noscript><p class="section-note">Aktifkan JavaScript untuk melihat daftar proyek, pendekatan, dan pengalaman.</p></noscript>
-        <div class="works-toolbar" role="region" aria-label="Filter dan pencarian proyek">
-          <div class="filter-group" id="project-filters" role="group" aria-label="Filter kategori proyek">
-            <button type="button" class="filter-btn is-active" data-filter="semua" aria-pressed="true">Semua</button>
-            <button type="button" class="filter-btn" data-filter="android" aria-pressed="false">Android</button>
-            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-          </div>
-
-          <div class="search-wrap">
-            <label class="sr-only" for="project-search">Cari proyek berdasarkan judul, peran, atau teknologi</label>
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20l-3.5-3.5"></path>
-            </svg>
-            <input
-              type="search"
-              id="project-search"
-              class="search-input"
-              placeholder="Cari judul atau teknologi..."
-              autocomplete="off"
-            >
-            <button type="button" class="search-clear" id="search-clear" aria-label="Hapus kata kunci pencarian" hidden>
-              Hapus
-            </button>
-          </div>
-        </div>
-
         <p class="works-status" id="works-count" aria-live="polite"></p>
 
         <!-- Loading state (R-27) -->
@@ -265,11 +193,35 @@
       <img id="lightbox-img" alt="">
     </dialog>
 
+    <section class="section" id="proses" aria-labelledby="proses-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="index-label">Proses</p>
+          <h2 class="section-title" id="proses-title">Di balik TabungKu</h2>
+        </div>
+        <ol class="steps reveal">
+          <li><h3>Mulai sederhana</h3><p>Versi awal dibuat 25 Desember 2026, dengan data disimpan di SharedPreferences.</p></li>
+          <li><h3>Masalah: pindah tab terasa lag</h3><p>Animasi latar saya hentikan dan APK dibuat dalam mode Release agar lebih ringan.</p></li>
+          <li><h3>Data makin banyak</h3><p>Penyimpanan dipindah ke SQLite, lalu ditambah multi-dompet dan alokasi otomatis.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-band" id="tentang" aria-labelledby="tentang-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="index-label">02 / Tentang</p>
+          <h2 class="section-title" id="tentang-title">Tentang saya</h2>
+        </div>
+        <p class="about reveal">Saya Muhammad Aidil dari Aceh Barat. Saya ngoding lewat HP Android, memakai editor Acode dan Termux. TabungKu berawal dari keinginan punya catatan tabungan yang sederhana dan bisa dipakai tanpa internet. Berikutnya, saya ingin belajar keamanan siber.</p>
+      </div>
+    </section>
+
     <!-- Approach & Capabilities: ruled editorial accordion -->
     <section class="section section-approach" id="pendekatan" aria-labelledby="pendekatan-title">
       <div class="container approach-layout">
         <div class="approach-intro reveal">
-          <p class="index-label">02 / Keahlian</p>
+          <p class="index-label">03 / Keahlian</p>
           <h2 class="section-title" id="pendekatan-title">Yang saya kerjakan</h2>
           <p class="approach-lead">Saya belajar sambil membuat proyek sungguhan, lalu memperbaikinya sedikit demi sedikit.</p>
           <p class="approach-meta">Pilih salah satu baris untuk melihat rinciannya.</p>
@@ -286,7 +238,7 @@
       <div class="container">
         <div class="section-head section-head-split reveal">
           <div>
-            <p class="index-label">03 / Pendidikan</p>
+            <p class="index-label">04 / Pendidikan</p>
             <h2 class="section-title" id="pengalaman-title">Pendidikan</h2>
           </div>
           <p class="section-note">
@@ -306,7 +258,7 @@
     <section class="section section-contact" id="kontak" aria-labelledby="kontak-title">
       <div class="container contact-grid">
         <div class="contact-copy reveal">
-          <p class="index-label">04 / Kontak</p>
+          <p class="index-label">05 / Kontak</p>
           <h2 class="section-title" id="kontak-title">Mari terhubung</h2>
           <p class="contact-lead">Punya masukan untuk TabungKu atau ingin berdiskusi? Hubungi saya lewat LinkedIn atau GitHub.</p>
           <div class="profile-links" aria-label="Profil eksternal">

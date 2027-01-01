@@ -1657,3 +1657,28 @@ a {
 @media (prefers-reduced-motion: no-preference) { html:has(.tabbar) { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { .tab-pill, .tabbar a { transition: none; } }
 @media (prefers-reduced-transparency: reduce) { .tabbar { background: var(--bg-surface) !important; } }
+
+/* Hero tanpa foto besar */
+.hero-grid { grid-template-columns: minmax(0, 1fr); }
+.hero-copy { max-width: 46rem; }
+.hero-avatar { width: 96px; height: 120px; border-radius: 18px; object-fit: cover; object-position: 30% 35%; margin-bottom: 1rem; border: 2px solid var(--accent); }
+.steps { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+.steps li { border-left: 2px solid var(--accent); padding: 0 0 1.25rem 1rem; }
+.steps li:last-child { padding-bottom: 0; }
+.steps h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+.about { max-width: 40rem; font-size: 1.0625rem; }
+.works-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Foto sejajar dengan keterangan */
+.hero-id { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.hero-id .hero-avatar { width: 112px; height: 140px; flex: none; margin: 0; }
+.hero-id .hero-meta { flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin: 0; }
+.hero-id .hero-meta span[aria-hidden] { display: none; }
+.hero-side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+.hero-side p { margin: 0; }
+.hero-name { font-family: "Newsreader", Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.15; color: var(--ink-primary); }
+.hero-side .hero-meta { flex: none; font-size: 0.75rem; }
+.hero-status { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 600; }
+.hero-status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2e8b57; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.hero-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.7rem; border: 1px solid var(--ink-secondary); border-radius: 4px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-primary); text-decoration: none; }
